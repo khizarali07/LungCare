@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LungCare - Lung Health Resources</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <span class="logo-text">LungCare</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="documents.html">Documents</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+            <a href="login.html" class="login-button">Login</a>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search...">
+            <button onclick="searchContent()">Search</button>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="banner-slider">
+            <div class="banner-slide active">
+                <img src="pngtree-low-poly-glowing-lungs-banner-template-on-dark-backgroundisolated-vector-png-image_46057496.jpg"
+                    alt="Lung Health Banner">
+            
+                <div class="banner-text flex">
+                    <h2>Lung Cancer Treatment</h2>
+                    <p>Early detection and personalized care are key to effective lung cancer treatment. Explore our
+                        tools and resources to stay proactive about your lung health.</p>
+                </div>
+            </div>
+            <div class="banner-slide">
+
+                <img src="45-.avif" alt="Healthy Lifestyle">
+            
+                <div class="banner-text flex image-2">
+                    <h2>Healthy Lifestyle</h2>
+                    <p>Adopt a healthy lifestyle to reduce your risk of lung cancer. Regular exercise and a balanced
+                        diet make a difference.</p>
+                </div>
+            </div>
+            <div class="banner-slide">
+                <img src="77.avif" alt="Support & Resources">
+                <div class="banner-text flex image-2">
+                    <h2>Support & Resources</h2>
+                    <p>Access support groups and educational resources to help you and your loved ones through every
+                        step of the journey.</p>
+                </div>
+
+            </div>
+        </div>
+        <script>
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.banner-slide');
+            slides.forEach((slide, idx) => {
+                slide.style.opacity = idx === 0 ? '1' : '0';
+                slide.style.zIndex = idx === 0 ? '2' : '1';
+            });
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                slides[currentSlide].style.opacity = '0';
+                slides[currentSlide].style.zIndex = '1';
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+                slides[currentSlide].style.opacity = '1';
+                slides[currentSlide].style.zIndex = '2';
+            }, 5000);
+        </script>
+        <style>
+            .image-2 {
+                top: 30%;
+                padding: 100px 30px !important;
+                height: max-content;
+            }
+            .banner-slide h2 {
+                color: #fff !important;
+            }
+
+            .banner-slide p{
+                color: #fff !important;
+            }
+
+
+            .banner-slider {
+                position: relative;
+                width: 100%;
+                overflow: hidden;
+                margin-bottom: 30px;
+                height: 700px;
+            }
+
+            .banner-slide {
+                position: absolute;
+                width: 100%;
+                left: 0;
+                top: 0;
+                opacity: 0;
+                z-index: 1;
+                transition: opacity 1s ease;
+                display: block;
+
+            }
+
+            .banner-slide.active {
+                opacity: 1;
+                z-index: 2;
+            }
+
+            .banner-slide img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            .banner-text {
+                position: absolute;
+                bottom: 30px;
+                color: #fff !important;
+                background: rgba(0, 0, 0, 0.5);
+                padding: 20px 30px;
+                border-radius: 8px;
+                max-width: 500px;
+            }
+
+            .content-flex{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        </style>
+        <h2>Your LungCare Dashboard</h2>
+        <div class="upload-section">
+            <h3>Try the educational survey demo</h3>
+            <p>The image analysis model is not included. The available survey model is a limited educational demo and is not a diagnosis.</p>
+            <a class="login-button" href="survey.html">Open survey demo</a>
+        </div>
+        <div class="options">
+            <div class="option-box precautions" onclick="window.location.href='precautions.html'">
+                <div class="content-flex"><img src="8446638.png" alt="Precautions">
+                <h3>Precautions</h3></div>
+                <p>Learn how to protect your lungs from cancer risks.</p>
+            </div>
+            <div class="option-box diet" onclick="window.location.href='diet.html'">
+                <div class="content-flex"><img src="8997340.png" alt="Diet">
+                <h3>Diet</h3></div>
+                <p>Discover foods that promote lung health.</p>
+            </div>
+            <div class="option-box symptoms" onclick="window.location.href='symptoms.html'">
+                <div class="content-flex"><img src="14347042.png" alt="Symptoms">
+                <h3>Symptoms</h3></div>
+                <p>Identify early signs of lung cancer.</p>
+            </div>
+        </div>
+        <div class="health-tips">
+            <h2>Daily Health Tips</h2>
+            <ul>
+                <li>Breathe deeply to improve lung capacity.</li>
+                <li>Avoid polluted areas to protect your lungs.</li>
+                <li>Stay active with regular exercise.</li>
+                <li>Quit smoking to reduce cancer risk.</li>
+                <li>Eat antioxidant-rich foods daily.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <h3>LungCare</h3>
+        <p>Â© 2025 LungCare. All rights reserved.</p>
+        <p><a href="contact.html">Contact Us</a> | <a href="about.html">About Us</a> | <a
+                href="documents.html">Resources</a></p>
+        <div class="social-links">
+            <a href="#">Twitter</a>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

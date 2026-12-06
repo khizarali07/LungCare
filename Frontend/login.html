@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LungCare - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <span class="logo-text">LungCare</span>
+        </div>
+        <!-- <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="documents.html">Documents</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </div> -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search...">
+            <button onclick="searchContent()">Search</button>
+        </div>
+    </nav>
+
+    <div class="login-container" id="loginPage">
+        <div class="login-left">
+            <div class="login-box" id="authBox">
+                <h2 id="formTitle">Welcome to LungCare</h2>
+                <input type="text" id="fullName" placeholder="Enter your full name" style="display: none;">
+                <input type="email" id="email" placeholder="Enter your email">
+                <input type="password" id="password" placeholder="Enter your password">
+                <input type="text" id="otp" placeholder="Enter OTP" style="display: none;">
+                <button onclick="handleAuth()">Login</button>
+                <p id="toggleLink" style="cursor: pointer; color: blue; margin-top: 10px;" onclick="toggleAuthMode()">Don't have an account? Sign up</p>
+                <p style="cursor: pointer; color: blue; margin-top: 5px;" onclick="showForgotPassword()">Forgot Password?</p>
+            </div>
+        </div>
+        <div class="login-right">
+            <video playsinline class="mui-1eodtn4-video" data-automation="VideoPlayer" height="100%" loop muted autoplay
+                poster="https://www.shutterstock.com/shutterstock/videos/3518355573/thumb/1.jpg?ip=x480" preload="auto"
+                aria-label="video-player" controlslist="nodownload">
+                <source src="https://www.shutterstock.com/shutterstock/videos/3518355573/preview/stock-footage-human-respiratory-system-lungs-anatomy-animation-concept-d.webm"
+                    type="video/webm">
+                <source src="https://www.shutterstock.com/shutterstock/videos/3518355573/preview/stock-footage-human-respiratory-system-lungs-anatomy-animation-concept-d.mp4"
+                    type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>LungCare</h3>
+        <p>© 2025 LungCare. All rights reserved.</p>
+        <p><a href="contact.html">Contact Us</a> | <a href="about.html">About Us</a> | <a href="documents.html">Resources</a></p>
+        <div class="social-links">
+            <a href="#">Twitter</a>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+        </div>
+    </div>
+
+    <script>
+        let isLoginMode = true;
+let generatedOTP = null;
+
+function toggleAuthMode() {
+    isLoginMode = !isLoginMode;
+    const formTitle = document.getElementById('formTitle');
+    const fullNameInput = document.getElementById('fullName');
+    const passwordInput = document.getElementById('password');
+    const otpInput = document.getElementById('otp');
+    const toggleLink = document.getElementById('toggleLink');
+    const authButton = document.querySelector('#authBox button');
+
+    if (isLoginMode) {
+        formTitle.textContent = 'Welcome to LungCare';
+        fullNameInput.style.display = 'none';
+        passwordInput.style.display = 'block';
+        otpInput.style.display = 'none';
+        toggleLink.textContent = "Don't have an account? Sign up";
+        authButton.textContent = 'Login';
+        authButton.onclick = handleAuth;
+    } else {
+        formTitle.textContent = 'Create an Account';
+        fullNameInput.style.display = 'block';
+        passwordInput.style.display = 'block';
+        otpInput.style.display = 'none';
+        toggleLink.textContent = 'Already have an account? Login';
+        authButton.textContent = 'Sign Up';
+        authButton.onclick = handleAuth;
+    }
+}
+
+function showForgotPassword() {
+    const formTitle = document.getElementById('formTitle');
+    const fullNameInput = document.getElementById('fullName');
+    const passwordInput = document.getElementById('password');
+    const otpInput = document.getElementById('otp');
+    const toggleLink = document.getElementById('toggleLink');
+    const authButton = document.querySelector('#authBox button');
+
+    formTitle.textContent = 'Reset Password';
+    fullNameInput.style.display = 'none';
+    passwordInput.style.display = 'none';
+    otpInput.style.display = 'none';
+    toggleLink.style.display = 'none';
+    authButton.textContent = 'Send Reset OTP';
+    authButton.onclick = sendResetOTP;
+}
+
+function sendResetOTP() {
+    const email = document.getElementById('email').value;
+    if (!email) {
+        alert('Please enter your email.');
+        return;
+    }
+
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const user = users.find(u => u.email === email);
+    if (!user) {
+        alert('No account found with this email.');
+        return;
+    }
+
+    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+    alert(`OTP sent to ${email}: ${generatedOTP} (In a real app, this would be sent via email)`);
+
+    const formTitle = document.getElementById('formTitle');
+    const otpInput = document.getElementById('otp');
+    const authButton = document.querySelector('#authBox button');
+
+    formTitle.textContent = 'Enter OTP and New Password';
+    otpInput.style.display = 'block';
+    document.getElementById('password').style.display = 'block';
+    authButton.textContent = 'Reset Password';
+    authButton.onclick = resetPassword;
+}
+
+function resetPassword() {
+    const email = document.getElementById('email').value;
+    const otp = document.getElementById('otp').value;
+    const newPassword = document.getElementById('password').value;
+
+    if (!otp || !newPassword) {
+        alert('Please enter OTP and new password.');
+        return;
+    }
+
+    if (otp !== generatedOTP) {
+        alert('Invalid OTP.');
+        return;
+    }
+
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const userIndex = users.findIndex(u => u.email === email);
+    if (userIndex === -1) {
+        alert('User not found.');
+        return;
+    }
+
+    users[userIndex].password = newPassword;
+    localStorage.setItem('users', JSON.stringify(users));
+    alert('Password reset successfully! Please login.');
+    toggleAuthMode();
+    document.getElementById('toggleLink').style.display = 'block';
+}
+
+function handleAuth() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const fullName = document.getElementById('fullName').value;
+    const otp = document.getElementById('otp').value;
+
+    if (isLoginMode) {
+        if (!email || !password) {
+            alert('Please enter both email and password.');
+            return;
+        }
+
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const user = users.find(u => u.email === email && u.password === password);
+        if (user) {
+            window.location.href = 'index.html';
+            alert(`Welcome back, ${user.fullName}!`);
+        } else {
+            alert('Invalid email or password.');
+        }
+    } else {
+        if (otp) {
+            if (otp !== generatedOTP) {
+                alert('Invalid OTP.');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            users.push({ fullName, email, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            window.location.href = 'index.html';
+            alert(`Account created, ${fullName}!`);
+        } else {
+            if (!fullName || !email || !password) {
+                alert('Please enter full name, email, and password.');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.email === email)) {
+                alert('Email already registered.');
+                return;
+            }
+
+            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+            alert(`OTP sent to ${email}: ${generatedOTP} (In a real app, this would be sent via email)`);
+
+            document.getElementById('otp').style.display = 'block';
+            document.querySelector('#authBox button').textContent = 'Verify OTP';
+        }
+    }
+}
+
+function searchContent() {
+    const searchTerm = document.getElementById('searchInput').value;
+    if (searchTerm) {
+        alert(`Searching for: ${searchTerm}`);
+    } else {
+        alert('Please enter a search term.');
+    }
+}
+    </script>
+
+    <script src="script.js"></script>
