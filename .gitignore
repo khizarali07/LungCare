@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 backend/datasets/
 inspect_model_temp.py
+
+backend/images/
